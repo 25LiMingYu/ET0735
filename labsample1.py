@@ -13,14 +13,20 @@ import csv
 #   'longest': Workout dictionary with max duration      #
 #              or None if workouts is empty              #
 ##########################################################
-def get_longest_workout(workouts):
-    longest = None
 
+def get_longest_workout(workouts):
+    lduration=['']
+    longest = 0
+    if len(workouts)==0:
+        return None
+    for workout in workouts:
+        a=workout['duration']
+        if a>longest:
+            longest = a
+            lduration = workout
     # Add your implementation from here
     #HINT: Loop through workouts and compare durations
-
-
-    return longest
+    return lduration
 
 ##################################################################
 # Function to calculate total duration of all workouts           #
@@ -31,12 +37,14 @@ def get_longest_workout(workouts):
 #    total: Calculated total duration                            #
 ##################################################################
 def calc_total_duration(workouts):
+    time = []
     total = 0
-
+    for workout in workouts:
+        a = workout['duration']
+        time.append(a)
+    total = sum(time)
     # Add your implementation from here
     #HINT: start with this code: for workout in workouts:
-
-
     return total
 
 ##################################################################
@@ -49,7 +57,8 @@ def calc_total_duration(workouts):
 ##################################################################
 def calc_average_duration(workouts):
     average = 0
-
+    for workout in workouts:
+        average = calc_total_duration(workouts)/len(workouts)
     # Add your implementation from here
     #HINT: Use calc_total_duration(workouts) and len(workouts)
 
